@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayushi 💗</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Poppins, sans-serif;
+  background:linear-gradient(180deg,#ffd6e8,#fff0f6);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.screen{width:100%;padding:20px;}
+.hidden{display:none;}
+
+h1{
+  font-size:2.4rem;
+  color:#ff4f9a;
+  text-shadow:0 0 15px #ff9ecf;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 8px #ff9ecf;}
+  to{ text-shadow:0 0 20px #ff4f9a;}
+}
+
+p{font-size:1.1rem;color:#444;line-height:1.6;}
+
+button{
+  padding:14px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  margin:10px;
+  cursor:pointer;
+}
+
+.yes{background:#ff77b7;color:#fff;}
+.no{background:#ddd;}
+
+.no.shake{animation:shake .4s;}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-5px)}
+  100%{transform:translateX(0)}
+}
+
+.message{
+  font-size:1.05rem;
+  color:#333;
+  line-height:1.7;
+  white-space:pre-line;
+}
+
+.music-btn{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:#ff77b7;
+  color:#fff;
+  border:none;
+  font-size:20px;
+}
+
+.heart{
+  position:fixed;
+  font-size:22px;
+  animation:float 4s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div class="screen" id="s1">
+  <h1>Ayushi 💗</h1>
+  <p> Do you still consider Sujal your closest friend?😁</p>
+  <button class="yes" onclick="goSecond()">Yes 💕</button>
+  <button class="no" id="noBtn" onclick="nope()">No 🙃</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen hidden" id="s2">
+  <div class="message">
+💗✨  
+
+I may not have been part of every step of your journey,  
+but I know how much effort, patience, and courage  
+you have put into this.  
+
+While most people pray only for themselves,  
+today my wish is for you —  
+that every late night, every doubt,  
+and every bit of hard work  
+turns into success you truly deserve.  
+
+Believe in yourself  
+the way I believe in you.  
+
+No matter what the result is,  
+I am proud of you.  
+
+All the best 💗✨
+  </div>
+  <br>
+  <button class="yes" onclick="goThird()">Continue 🌸</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen hidden" id="s3">
+  <h1>🕊️</h1>
+  <p>
+Thank you for being friends with me 💗  
+You mean a lot to me.  
+
+No matter how many misunderstandings there may be,  
+I am always here to support you 🤍  
+
+Always.
+  </p>
+</div>
+
+<!-- Music Button -->
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- Audio -->
+<audio id="bg" src="Ssong.mp3"></audio>
+
+<script>
+let playing = false;
+
+function toggleMusic(){
+  const bg = document.getElementById("bg");
+  if(!playing){
+    bg.play();
+    playing = true;
+  } else {
+    bg.pause();
+    playing = false;
+  }
+}
+
+function goSecond(){
+  s1.classList.add("hidden");
+  s2.classList.remove("hidden");
+  hearts();
+}
+
+function goThird(){
+  s2.classList.add("hidden");
+  s3.classList.remove("hidden");
+}
+
+function nope(){
+  noBtn.classList.add("shake");
+  setTimeout(()=>noBtn.classList.remove("shake"),400);
+  alert("Nice try 😜 but only YES works 💗");
+}
+
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },350);
+}
+</script>
+
+</body>
+</html>
